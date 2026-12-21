@@ -115,6 +115,7 @@ footer.foot span{position:relative}
  <a href="#" data-go="valores">💷 <span data-t="rates"></span></a>
  <a href="#" data-go="servicos">✨ <span data-t="services"></span></a>
  <a href="#" data-go="posts">📷 <span data-t="photos"></span></a>
+ <a href="https://wa.me/447448774441" target="_blank">💬 WhatsApp</a>
 </aside>
 <header class="top">luashutz</header>
 
@@ -131,11 +132,12 @@ footer.foot span{position:relative}
  </section>
  <div class="bio">
   <b>Lua Shutz</b> | <span data-t="tag"></span><br>
-  <span class="cat">📍 <span data-t="new"></span></span><br>
+  <span class="cat">📍 <span data-t="new"></span> · Springbourne, BH1 3QA</span><br>
   <span data-t="bio"></span> 🍷
  </div>
  <div class="actions">
-  <button class="btn" data-go="valores" data-t="rates"></button>
+  <a class="btn" href="https://wa.me/447448774441" target="_blank" rel="noopener" style="text-align:center;background:#25D366">💬 WhatsApp</a>
+  <button class="btn sec" data-go="valores" data-t="rates"></button>
   <button class="btn sec" data-go="servicos" data-t="services"></button>
  </div>
 
@@ -145,6 +147,7 @@ footer.foot span{position:relative}
   <button data-go="quarto"><span>🛏️</span><b data-t="roomS" style="font-weight:400"></b></button>
   <button data-go="servicos"><span>✨</span><b data-t="incS" style="font-weight:400"></b></button>
   <button data-go="servicos"><span>➕</span>Extras</button>
+  <button onclick="location.href='https://wa.me/447448774441'"><span>💬</span>WhatsApp</button>
   <button data-go="valores"><span>💳</span><b data-t="payS" style="font-weight:400"></b></button>
  </nav>
 
@@ -208,7 +211,7 @@ footer.foot span{position:relative}
   </div>
  </section>
 
- <footer class="foot" id="foot"><span data-t="bye"></span> 💋</footer>
+ <footer class="foot" id="foot"><span data-t="bye"></span> 💋<br><a href="https://wa.me/447448774441" style="position:relative;font:600 15px sans-serif;display:inline-block;margin-top:14px;background:#25D366;padding:8px 18px;border-radius:20px">WhatsApp +44 7448 774441</a><br><span style="font:13px sans-serif;color:#ddd">📍 Springbourne, Bournemouth · BH1 3QA</span></footer>
 </div></main>
 
 <nav class="bottom">
@@ -219,9 +222,9 @@ footer.foot span{position:relative}
 
 <script>
 // ===== Fotos (pasta fotos/) =====
-const FOTOS   = [ /* "fotos/lua-01.jpg", ... */ ];   // suas fotos: carrossel + grade
-const QUARTO  = [ /* "fotos/quarto-01.jpg", ... */ ]; // fotos do quarto
-const INSPIRA = [ /* capa, rodapé, fundo do aviso 18+ */ ];
+const FOTOS   = ["fotos/lua-01.jpg","fotos/lua-02.jpg","fotos/lua-03.jpg","fotos/lua-04.jpg"];   // suas fotos: carrossel + grade
+const QUARTO  = ["fotos/quarto-01.jpg","fotos/quarto-02.jpg","fotos/quarto-03.jpg"]; // fotos do quarto
+const INSPIRA = ["fotos/inspira-02.jpg","fotos/inspira-03.jpg","fotos/inspira-01.jpg"]; // capa, rodapé, fundo do aviso 18+
 const AVATAR  = FOTOS[0] || "";
 
 const T={
