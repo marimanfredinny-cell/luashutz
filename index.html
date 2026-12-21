@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lua Shutz | Bournemouth</title>
+<style>
+:root{--bg:#000;--card:#000;--line:#262626;--txt:#f5f5f5;--mut:#a8a8a8;--blue:#0095f6;--grad:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+/* idade */
+#gate{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{background:#121212;border:1px solid var(--line);border-radius:14px;max-width:360px;width:100%;padding:28px;text-align:center}
+#gate h2{font-size:20px;margin:12px 0 8px}#gate p{color:var(--mut);margin-bottom:20px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:10px;font-weight:600;font-size:14px;cursor:pointer;background:var(--blue);color:#fff;margin-top:8px}
+.btn.sec{background:#363636}
+body.locked{overflow:hidden}
+/* layout */
+.side{display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);height:50px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:50px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}
+.bottom a{font-size:22px}
+main{max-width:935px;margin:0 auto;padding:16px 16px 80px}
+/* perfil */
+.prof{display:flex;gap:28px;align-items:center}
+.ring{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:var(--grad)}
+.ring img,.ring div{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);object-fit:cover;background:#333}
+.stats{display:flex;gap:24px;text-align:center}.stats b{display:block;font-size:16px}
+.uname{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.verif{width:18px;height:18px;border-radius:50%;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.bio{margin-top:14px}.bio .cat{color:var(--mut)}
+.actions{display:flex;gap:8px;margin-top:14px}.actions .btn{margin:0}
+/* destaques */
+.hl{display:flex;gap:18px;overflow-x:auto;padding:22px 2px;scrollbar-width:none}
+.hl button{background:none;border:0;color:var(--txt);text-align:center;cursor:pointer;font-size:12px}
+.hl span{display:flex;width:64px;height:64px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;font-size:26px;margin:0 auto 6px;background:#121212}
+.tabs{display:flex;justify-content:center;gap:60px;border-top:1px solid var(--line);font-size:12px;letter-spacing:1px;font-weight:600}
+.tabs button{background:none;border:0;color:var(--mut);padding:14px 0;cursor:pointer;border-top:1px solid transparent;margin-top:-1px;font:inherit;letter-spacing:inherit}
+.tabs button.on{color:var(--txt);border-color:var(--txt)}
+.panel{display:none}.panel.on{display:block}
+/* post */
+.post{border:1px solid var(--line);border-radius:8px;max-width:470px;margin:8px auto 24px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600}
+.ph .ring{width:34px;height:34px;padding:2px}.ph .ring div,.ph .ring img{border-width:2px}
+.car{position:relative;aspect-ratio:4/5;background:#111}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.8);color:#000;cursor:pointer;font-weight:700}
+.nav.p{left:8px}.nav.n{right:8px}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:12px;font-size:12px}
+.dots{display:flex;justify-content:center;gap:4px;padding:10px}.dots i{width:6px;height:6px;border-radius:50%;background:#555}.dots i.on{background:var(--blue)}
+.pb{padding:4px 14px 16px}.pb p{margin-top:8px}.pb .mut{color:var(--mut);font-size:12px}
+.ico{font-size:22px;display:flex;gap:14px;padding:0 0 4px}
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;cursor:pointer;display:block}
+/* cards de texto */
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 auto 14px;max-width:470px;background:#0a0a0a}
+.card h3{font-size:15px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row b{color:#fff}
+ul.l{list-style:none}ul.l li{padding:6px 0}ul.l li small{color:var(--mut)}
+.note{color:var(--mut);font-size:13px;text-align:center;max-width:470px;margin:10px auto}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:50}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh;border-radius:4px}
+#lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+/* desktop */
+@media (min-width:900px){
+ .top,.bottom{display:none}
+ .side{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:245px;border-right:1px solid var(--line);padding:28px 14px}
+ .side .logo{font:italic 600 24px Georgia,serif;padding:0 12px 28px}
+ .side a{padding:12px;border-radius:8px;font-size:16px;display:flex;gap:14px}.side a:hover{background:#1a1a1a}
+ main{margin-left:245px;max-width:none;padding:36px 40px}
+ .wrap{max-width:935px;margin:0 auto}
+ .prof{gap:90px;padding:0 50px}.ring{width:150px;height:150px}
+ .stats{gap:40px;text-align:left}.stats b{display:inline;margin-right:4px}
+ .info{flex:1}
+ .hl{padding:40px 50px}.hl span{width:77px;height:77px}
+ .grid{gap:4px}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate"><div class="box">
+ <div style="font-size:40px">🔞</div>
+ <h2>Conteúdo para maiores de 18 anos</h2>
+ <p>Este site contém conteúdo adulto. Ao entrar, você confirma ter 18 anos ou mais.</p>
+ <button class="btn" onclick="enter()">Tenho 18 anos ou mais</button>
+ <a class="btn sec" href="https://www.google.com">Sair</a>
+</div></div>
+
+<aside class="side">
+ <div class="logo">Lua Shutz</div>
+ <a href="#" data-go="posts">🏠 Início</a>
+ <a href="#" data-go="valores">💷 Valores</a>
+ <a href="#" data-go="servicos">✨ Serviços</a>
+ <a href="#" data-go="posts">📷 Fotos</a>
+</aside>
+<header class="top">luashutz</header>
+
+<main><div class="wrap">
+ <section class="prof">
+  <div class="ring"><img id="avatar" alt="Lua"></div>
+  <div class="info">
+   <div class="uname">luashutz <span class="verif">✓</span></div>
+   <div class="stats">
+    <div><b>15 min</b>£60</div><div><b>30 min</b>£90</div><div><b>1 h</b>£140</div>
+   </div>
+  </div>
+ </section>
+ <div class="bio" style="padding:0 0 0 0">
+  <b>Lua Shutz</b> | Brasileira | Corpo natural<br>
+  <span class="cat">📍 Recém chegada em Bournemouth</span><br>
+  Oi querido, prazer, me chamo Lua. Vou passar uma temporada em Bournemouth e adoraria receber você no meu apartamento, com uma taça de vinho. 🍷
+ </div>
+ <div class="actions">
+  <button class="btn" data-go="valores">Valores</button>
+  <button class="btn sec" data-go="servicos">Serviços</button>
+ </div>
+
+ <nav class="hl">
+  <button data-go="valores"><span>💷</span>Incall</button>
+  <button data-go="valores"><span>🚕</span>Outcall</button>
+  <button data-go="servicos"><span>✨</span>Incluso</button>
+  <button data-go="servicos"><span>➕</span>Extras</button>
+  <button data-go="valores"><span>💳</span>Pagamento</button>
+ </nav>
+
+ <div class="tabs">
+  <button class="on" data-tab="posts">▦ POSTS</button>
+  <button data-tab="valores">💷 VALORES</button>
+  <button data-tab="servicos">✨ SERVIÇOS</button>
+ </div>
+
+ <section class="panel on" id="posts">
+  <article class="post">
+   <div class="ph"><div class="ring"><img class="av" alt=""></div>luashutz</div>
+   <div class="car">
+    <div class="track" id="track"></div>
+    <button class="nav p" onclick="slide(-1)">‹</button><button class="nav n" onclick="slide(1)">›</button>
+    <span class="count" id="count"></span>
+   </div>
+   <div class="dots" id="dots"></div>
+   <div class="pb">
+    <div class="ico">♡ 💬 ✈︎</div>
+    <p><b>luashutz</b> Confira meu ensaio profissional e fotos feitas por mim mesma recentemente. 📸</p>
+    <p class="mut">* Obs: Minhas fotos são reais e atuais, não há edição, muito menos intervenção de IAs.</p>
+   </div>
+  </article>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="panel" id="valores">
+  <div class="card">
+   <h3>📍 Incall</h3>
+   <p style="color:var(--mut);margin-bottom:10px">Escolhi com cuidado um lugar seguro, discreto, limpo e fácil de estacionar, pra que você possa relaxar sem se preocupar com nada além de nós dois e o seu prazer.</p>
+   <div class="row"><span>15 minutos</span><b>£60</b></div>
+   <div class="row"><span>30 minutos</span><b>£90</b></div>
+   <div class="row"><span>1 hora</span><b>£140</b></div>
+   <p style="margin-top:10px">O limite deixa com a nossa química do momento. 😈🥰</p>
+  </div>
+  <div class="card">
+   <h3>🚕 Outcall</h3>
+   <div class="row"><span>Valor</span><b>£250 + táxi</b></div>
+   <p style="color:var(--mut);margin-top:8px">Mediante 30% do pagamento adiantado.</p>
+  </div>
+  <div class="card">
+   <h3>💳 Pagamento</h3>
+   <p>Transferência Wise ou Revolut, ou em dinheiro.</p>
+  </div>
+ </section>
+
+ <section class="panel" id="servicos">
+  <div class="card">
+   <h3>✅ O que está incluso</h3>
+   <ul class="l"><li>Sex</li><li>Massage <small>[sempre recebo elogios]</small></li><li>Blowjob</li></ul>
+  </div>
+  <div class="card">
+   <h3>➕ Extras</h3>
+   <div class="row"><span>French Kiss</span><b>+£30</b></div>
+   <div class="row"><span>OWO <small style="color:var(--mut)">[apenas se você estiver com a higiene em dia, ok!]</small></span><b>+£30</b></div>
+   <div class="row"><span>CIM</span><b>+£30</b></div>
+  </div>
+ </section>
+
+ <p class="note">Vejo você em breve, Darling. 💋</p>
+</div></main>
+
+<nav class="bottom">
+ <a href="#" data-go="posts">🏠</a><a href="#" data-go="valores">💷</a><a href="#" data-go="servicos">✨</a><a href="#" data-go="posts">📷</a>
+</nav>
+
+<div id="lb" onclick="this.classList.remove('on')"><button>×</button><img alt=""></div>
+
+<script>
+// ===== Coloque aqui os nomes das fotos (pasta fotos/) =====
+const FOTOS = [
+  // "fotos/01.jpg", "fotos/02.jpg", ...
+];
+const AVATAR = FOTOS[0] || "";
+
+function enter(){sessionStorage.setItem('18','1');document.getElementById('gate').remove();document.body.classList.remove('locked')}
+if(sessionStorage.getItem('18'))enter();
+
+document.querySelectorAll('#avatar,.av').forEach(i=>AVATAR?i.src=AVATAR:i.replaceWith(document.createElement('div')));
+const track=document.getElementById('track'),dots=document.getElementById('dots'),grid=document.getElementById('grid'),count=document.getElementById('count');
+FOTOS.forEach((src,i)=>{
+  track.insertAdjacentHTML('beforeend',`<img src="${src}" alt="Lua ${i+1}" loading="lazy">`);
+  dots.insertAdjacentHTML('beforeend','<i></i>');
+  const g=new Image();g.src=src;g.loading='lazy';g.alt='';g.onclick=()=>{lb.querySelector('img').src=src;lb.classList.add('on')};grid.appendChild(g);
+});
+const lb=document.getElementById('lb');
+function cur(){return Math.round(track.scrollLeft/track.clientWidth)}
+function upd(){const c=cur();[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c));count.textContent=FOTOS.length?`${c+1}/${FOTOS.length}`:'fotos em breve'}
+function slide(d){track.scrollTo({left:(cur()+d)*track.clientWidth,behavior:'smooth'})}
+track.addEventListener('scroll',upd);upd();
+
+function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();tab(b.dataset.go);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>
