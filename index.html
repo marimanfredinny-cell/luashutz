@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lua Shutz | Bournemouth</title>
+<style>
+:root{--bg:#000;--card:#000;--line:#262626;--txt:#f5f5f5;--mut:#a8a8a8;--blue:#0095f6;--grad:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+/* idade */
+#gate{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{background:#121212;border:1px solid var(--line);border-radius:14px;max-width:360px;width:100%;padding:28px;text-align:center}
+#gate h2{font-size:20px;margin:12px 0 8px}#gate p{color:var(--mut);margin-bottom:20px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:10px;font-weight:600;font-size:14px;cursor:pointer;background:var(--blue);color:#fff;margin-top:8px}
+.btn.sec{background:#363636}
+body.locked{overflow:hidden}
+/* layout */
+.side{display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);height:50px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:50px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}
+.bottom a{font-size:22px}
+main{max-width:935px;margin:0 auto;padding:16px 16px 80px}
+/* perfil */
+.prof{display:flex;gap:28px;align-items:center}
+.ring{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:var(--grad)}
+.ring img,.ring div{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);object-fit:cover;background:#333}
+.stats{display:flex;gap:24px;text-align:center}.stats b{display:block;font-size:16px}
+.uname{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.verif{width:18px;height:18px;border-radius:50%;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.bio{margin-top:14px}.bio .cat{color:var(--mut)}
+.actions{display:flex;gap:8px;margin-top:14px}.actions .btn{margin:0}
+/* destaques */
+.hl{display:flex;gap:18px;overflow-x:auto;padding:22px 2px;scrollbar-width:none}
+.hl button{background:none;border:0;color:var(--txt);text-align:center;cursor:pointer;font-size:12px}
+.hl span{display:flex;width:64px;height:64px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;font-size:26px;margin:0 auto 6px;background:#121212}
+.tabs{display:flex;justify-content:center;gap:60px;border-top:1px solid var(--line);font-size:12px;letter-spacing:1px;font-weight:600}
+.tabs button{background:none;border:0;color:var(--mut);padding:14px 0;cursor:pointer;border-top:1px solid transparent;margin-top:-1px;font:inherit;letter-spacing:inherit}
+.tabs button.on{color:var(--txt);border-color:var(--txt)}
+.panel{display:none}.panel.on{display:block}
+/* post */
+.post{border:1px solid var(--line);border-radius:8px;max-width:470px;margin:8px auto 24px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600}
+.ph .ring{width:34px;height:34px;padding:2px}.ph .ring div,.ph .ring img{border-width:2px}
+.car{position:relative;aspect-ratio:4/5;background:#111}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.8);color:#000;cursor:pointer;font-weight:700}
+.nav.p{left:8px}.nav.n{right:8px}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:12px;font-size:12px}
+.dots{display:flex;justify-content:center;gap:4px;padding:10px}.dots i{width:6px;height:6px;border-radius:50%;background:#555}.dots i.on{background:var(--blue)}
+.pb{padding:4px 14px 16px}.pb p{margin-top:8px}.pb .mut{color:var(--mut);font-size:12px}
+.ico{font-size:22px;display:flex;gap:14px;padding:0 0 4px}
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;cursor:pointer;display:block}
+/* cards de texto */
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 auto 14px;max-width:470px;background:#0a0a0a}
+.card h3{font-size:15px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row b{color:#fff}
+ul.l{list-style:none}ul.l li{padding:6px 0}ul.l li small{color:var(--mut)}
+.note{color:var(--mut);font-size:13px;text-align:center;max-width:470px;margin:10px auto}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:50}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:90vh;border-radius:4px}
+#lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+/* desktop */
+@media (min-width:900px){
+ .top,.bottom{display:none}
+ .side{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:245px;border-right:1px solid var(--line);padding:28px 14px}
+ .side .logo{font:italic 600 24px Georgia,serif;padding:0 12px 28px}
+ .side a{padding:12px;border-radius:8px;font-size:16px;display:flex;gap:14px}.side a:hover{background:#1a1a1a}
+ main{margin-left:245px;max-width:none;padding:36px 40px}
+ .wrap{max-width:935px;margin:0 auto}
+ .prof{gap:90px;padding:0 50px}.ring{width:150px;height:150px}
+ .stats{gap:40px;text-align:left}.stats b{display:inline;margin-right:4px}
+ .info{flex:1}
+ .hl{padding:40px 50px}.hl span{width:77px;height:77px}
+ .grid{gap:4px}
+}
+/* idioma */
+.lang{position:fixed;top:10px;right:12px;z-index:100;display:flex;background:#1a1a1a;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:5px 10px;font:600 12px inherit;cursor:pointer}
+.lang button.on{background:#fff;color:#000}
+/* inspiracionais */
+.cover{height:150px;border-radius:12px;margin-bottom:-40px;background:#111 center/cover;position:relative}
+.cover:after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(transparent 40%,var(--bg))}
+.prof{position:relative;z-index:1}
+footer.foot{margin:30px auto 0;max-width:470px;border-radius:12px;padding:60px 20px;text-align:center;background:#111 center/cover;position:relative;overflow:hidden;font:italic 20px Georgia,serif}
+footer.foot:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+footer.foot span{position:relative}
+#gate{background:rgba(0,0,0,.85) center/cover}
+.sub{font-weight:600;font-size:12px;letter-spacing:1px;color:var(--mut);text-align:center;margin:28px 0 4px}
+@media (min-width:900px){.cover{height:240px;margin-bottom:-70px}.top{display:none}}
+</style>
+</head>
+<body class="locked">
+<div class="lang"><button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="de">DE</button></div>
+
+<div id="gate"><div class="box">
+ <div style="font-size:40px">🔞</div>
+ <h2 data-t="gateT"></h2>
+ <p data-t="gateP"></p>
+ <button class="btn" onclick="enter()" data-t="gateY"></button>
+ <a class="btn sec" href="https://www.google.com" data-t="gateN"></a>
+</div></div>
+
+<aside class="side">
+ <div class="logo">Lua Shutz</div>
+ <a href="#" data-go="posts">🏠 <span data-t="home"></span></a>
+ <a href="#" data-go="valores">💷 <span data-t="rates"></span></a>
+ <a href="#" data-go="servicos">✨ <span data-t="services"></span></a>
+ <a href="#" data-go="posts">📷 <span data-t="photos"></span></a>
+</aside>
+<header class="top">luashutz</header>
+
+<main><div class="wrap">
+ <div class="cover" id="cover"></div>
+ <section class="prof">
+  <div class="ring"><img id="avatar" alt="Lua"></div>
+  <div class="info">
+   <div class="uname">luashutz <span class="verif">✓</span></div>
+   <div class="stats">
+    <div><b>15 min</b>£60</div><div><b>30 min</b>£90</div><div><b data-t="h1"></b>£140</div>
+   </div>
+  </div>
+ </section>
+ <div class="bio">
+  <b>Lua Shutz</b> | <span data-t="tag"></span><br>
+  <span class="cat">📍 <span data-t="new"></span></span><br>
+  <span data-t="bio"></span> 🍷
+ </div>
+ <div class="actions">
+  <button class="btn" data-go="valores" data-t="rates"></button>
+  <button class="btn sec" data-go="servicos" data-t="services"></button>
+ </div>
+
+ <nav class="hl">
+  <button data-go="valores"><span>💷</span>Incall</button>
+  <button data-go="valores"><span>🚕</span>Outcall</button>
+  <button data-go="quarto"><span>🛏️</span><b data-t="roomS" style="font-weight:400"></b></button>
+  <button data-go="servicos"><span>✨</span><b data-t="incS" style="font-weight:400"></b></button>
+  <button data-go="servicos"><span>➕</span>Extras</button>
+  <button data-go="valores"><span>💳</span><b data-t="payS" style="font-weight:400"></b></button>
+ </nav>
+
+ <div class="tabs">
+  <button class="on" data-tab="posts">▦ <span data-t="postsU"></span></button>
+  <button data-tab="valores">💷 <span data-t="ratesU"></span></button>
+  <button data-tab="servicos">✨ <span data-t="servU"></span></button>
+ </div>
+
+ <section class="panel on" id="posts">
+  <article class="post">
+   <div class="ph"><div class="ring"><img class="av" alt=""></div>luashutz</div>
+   <div class="car" data-list="FOTOS"></div>
+   <div class="pb">
+    <div class="ico">♡ 💬 ✈︎</div>
+    <p><b>luashutz</b> <span data-t="cap"></span> 📸</p>
+    <p class="mut" data-t="real"></p>
+   </div>
+  </article>
+  <article class="post" id="quarto">
+   <div class="ph"><div class="ring"><img class="av" alt=""></div>luashutz <span style="color:var(--mut);font-weight:400">· Bournemouth</span></div>
+   <div class="car" data-list="QUARTO"></div>
+   <div class="pb">
+    <div class="ico">♡ 💬 ✈︎</div>
+    <p><b>luashutz</b> <span data-t="roomCap"></span> 🕯️</p>
+   </div>
+  </article>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="panel" id="valores">
+  <div class="card">
+   <h3>📍 Incall</h3>
+   <p style="color:var(--mut);margin-bottom:10px" data-t="place"></p>
+   <div class="row"><span data-t="m15"></span><b>£60</b></div>
+   <div class="row"><span data-t="m30"></span><b>£90</b></div>
+   <div class="row"><span data-t="h1l"></span><b>£140</b></div>
+   <p style="margin-top:10px"><span data-t="limit"></span> 😈🥰</p>
+  </div>
+  <div class="card">
+   <h3>🚕 Outcall</h3>
+   <div class="row"><span data-t="price"></span><b>£250 + <span data-t="taxi"></span></b></div>
+   <p style="color:var(--mut);margin-top:8px" data-t="deposit"></p>
+  </div>
+  <div class="card">
+   <h3>💳 <span data-t="payS"></span></h3>
+   <p data-t="pay"></p>
+  </div>
+ </section>
+
+ <section class="panel" id="servicos">
+  <div class="card">
+   <h3>✅ <span data-t="inc"></span></h3>
+   <ul class="l"><li>Sex</li><li>Massage <small data-t="compl"></small></li><li>Blowjob</li></ul>
+  </div>
+  <div class="card">
+   <h3>➕ <span data-t="notInc"></span></h3>
+   <div class="row"><span>French Kiss</span><b>+£30</b></div>
+   <div class="row"><span>OWO <small style="color:var(--mut)" data-t="hyg"></small></span><b>+£30</b></div>
+   <div class="row"><span>CIM</span><b>+£30</b></div>
+  </div>
+ </section>
+
+ <footer class="foot" id="foot"><span data-t="bye"></span> 💋</footer>
+</div></main>
+
+<nav class="bottom">
+ <a href="#" data-go="posts">🏠</a><a href="#" data-go="valores">💷</a><a href="#" data-go="quarto">🛏️</a><a href="#" data-go="servicos">✨</a>
+</nav>
+
+<div id="lb" onclick="this.classList.remove('on')"><button>×</button><img alt=""></div>
+
+<script>
+// ===== Fotos (pasta fotos/) =====
+const FOTOS   = [ /* "fotos/lua-01.jpg", ... */ ];   // suas fotos: carrossel + grade
+const QUARTO  = [ /* "fotos/quarto-01.jpg", ... */ ]; // fotos do quarto
+const INSPIRA = [ /* capa, rodapé, fundo do aviso 18+ */ ];
+const AVATAR  = FOTOS[0] || "";
+
+const T={
+en:{gateT:"Adults only (18+)",gateP:"This website contains adult content. By entering, you confirm you are 18 or older.",gateY:"I am 18 or older",gateN:"Leave",
+home:"Home",rates:"Rates",services:"Services",photos:"Photos",h1:"1 hr",tag:"Brazilian | Natural body",new:"Just arrived in Bournemouth",
+bio:"Hi darling, nice to meet you, I'm Lua. I'm spending a season in Bournemouth and I'd love to welcome you to my apartment with a glass of wine.",
+roomS:"My room",incS:"Included",payS:"Payment",postsU:"POSTS",ratesU:"RATES",servU:"SERVICES",
+cap:"Check out my professional photoshoot and recent photos taken by me.",real:"* Note: my photos are real and recent — no editing, and certainly no AI.",
+roomCap:"Safe, discreet and clean — waiting for you.",
+place:"I carefully chose a safe, discreet, clean place with easy parking, so you can relax without worrying about anything but the two of us and your pleasure.",
+m15:"15 minutes",m30:"30 minutes",h1l:"1 hour",limit:"The limit is up to our chemistry in the moment.",price:"Rate",taxi:"taxi",
+deposit:"30% deposit paid in advance.",pay:"Payment by Wise or Revolut transfer, or cash.",inc:"Included in the rate",compl:"[always get compliments]",
+notInc:"Extras",hyg:"[only if your hygiene is on point, ok!]",bye:"See you soon, Darling."},
+pt:{gateT:"Conteúdo para maiores de 18 anos",gateP:"Este site contém conteúdo adulto. Ao entrar, você confirma ter 18 anos ou mais.",gateY:"Tenho 18 anos ou mais",gateN:"Sair",
+home:"Início",rates:"Valores",services:"Serviços",photos:"Fotos",h1:"1 h",tag:"Brasileira | Corpo natural",new:"Recém chegada em Bournemouth",
+bio:"Oi querido, prazer, me chamo Lua. Vou passar uma temporada em Bournemouth e adoraria receber você no meu apartamento, com uma taça de vinho.",
+roomS:"Meu quarto",incS:"Incluso",payS:"Pagamento",postsU:"POSTS",ratesU:"VALORES",servU:"SERVIÇOS",
+cap:"Confira meu ensaio profissional e fotos feitas por mim mesma recentemente.",real:"* Obs: Minhas fotos são reais e atuais, não há edição, muito menos intervenção de IAs.",
+roomCap:"Seguro, discreto e limpo — te esperando.",
+place:"Escolhi com cuidado um lugar seguro, discreto, limpo e fácil de estacionar, pra que você possa relaxar sem se preocupar com nada além de nós dois e o seu prazer.",
+m15:"15 minutos",m30:"30 minutos",h1l:"1 hora",limit:"O limite deixa com a nossa química do momento.",price:"Valor",taxi:"táxi",
+deposit:"Mediante 30% do pagamento adiantado.",pay:"Pagamento por transferência Wise ou Revolut, ou em dinheiro.",inc:"O que está incluso",compl:"[sempre recebo elogios]",
+notInc:"Extras",hyg:"[apenas se você estiver com a higiene em dia, ok!]",bye:"Vejo você em breve, Darling."},
+de:{gateT:"Nur für Erwachsene (18+)",gateP:"Diese Website enthält Inhalte für Erwachsene. Mit dem Betreten bestätigst du, dass du mindestens 18 Jahre alt bist.",gateY:"Ich bin 18 oder älter",gateN:"Verlassen",
+home:"Start",rates:"Preise",services:"Service",photos:"Fotos",h1:"1 Std",tag:"Brasilianerin | Natürlicher Körper",new:"Neu in Bournemouth",
+bio:"Hallo Schatz, schön dich kennenzulernen, ich bin Lua. Ich verbringe eine Zeit in Bournemouth und würde dich gern in meiner Wohnung bei einem Glas Wein empfangen.",
+roomS:"Mein Zimmer",incS:"Inklusive",payS:"Zahlung",postsU:"BEITRÄGE",ratesU:"PREISE",servU:"SERVICE",
+cap:"Sieh dir mein professionelles Fotoshooting und aktuelle, selbst gemachte Fotos an.",real:"* Hinweis: Meine Fotos sind echt und aktuell – keine Bearbeitung und schon gar keine KI.",
+roomCap:"Sicher, diskret und sauber – ich warte auf dich.",
+place:"Ich habe sorgfältig einen sicheren, diskreten, sauberen Ort mit guten Parkmöglichkeiten gewählt, damit du entspannen kannst – ohne an etwas anderes zu denken als an uns beide und dein Vergnügen.",
+m15:"15 Minuten",m30:"30 Minuten",h1l:"1 Stunde",limit:"Die Grenze bestimmt unsere Chemie im Moment.",price:"Preis",taxi:"Taxi",
+deposit:"30 % Anzahlung im Voraus.",pay:"Zahlung per Wise- oder Revolut-Überweisung oder in bar.",inc:"Im Preis inbegriffen",compl:"[bekomme immer Komplimente]",
+notInc:"Extras",hyg:"[nur bei einwandfreier Hygiene, ok!]",bye:"Bis bald, Darling."}};
+function setLang(l){const d=T[l]||T.en;document.documentElement.lang=l;localStorage.setItem('lang',l);
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+ document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(localStorage.getItem('lang')||'en');
+
+function enter(){sessionStorage.setItem('18','1');const g=document.getElementById('gate');g&&g.remove();document.body.classList.remove('locked')}
+if(sessionStorage.getItem('18'))enter();
+
+const bg=(id,src)=>{const e=document.getElementById(id);if(e&&src)e.style.backgroundImage=(id==='gate'?'linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),':'')+`url("${src}")`};
+bg('cover',INSPIRA[0]);bg('foot',INSPIRA[1]);bg('gate',INSPIRA[2]||INSPIRA[0]);
+if(!INSPIRA.length)document.getElementById('cover').style.display='none';
+
+document.querySelectorAll('#avatar,.av').forEach(i=>AVATAR?i.src=AVATAR:i.replaceWith(document.createElement('div')));
+const lb=document.getElementById('lb');
+const LISTS={FOTOS,QUARTO};
+document.querySelectorAll('.car').forEach(car=>{
+ const list=LISTS[car.dataset.list];
+ car.innerHTML='<div class="track"></div><button class="nav p">‹</button><button class="nav n">›</button><span class="count"></span>';
+ const track=car.firstChild,count=car.querySelector('.count'),dots=document.createElement('div');dots.className='dots';car.after(dots);
+ list.forEach((src,i)=>{track.insertAdjacentHTML('beforeend',`<img src="${src}" alt="Lua ${i+1}" loading="lazy">`);dots.insertAdjacentHTML('beforeend','<i></i>')});
+ const cur=()=>Math.round(track.scrollLeft/track.clientWidth);
+ const upd=()=>{const c=cur();[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c));count.textContent=list.length?`${c+1}/${list.length}`:'…'};
+ car.querySelector('.p').onclick=()=>track.scrollTo({left:(cur()-1)*track.clientWidth,behavior:'smooth'});
+ car.querySelector('.n').onclick=()=>track.scrollTo({left:(cur()+1)*track.clientWidth,behavior:'smooth'});
+ track.addEventListener('scroll',upd);upd();
+});
+const grid=document.getElementById('grid');
+[...FOTOS,...QUARTO].forEach(src=>{const g=new Image();g.src=src;g.loading='lazy';g.alt='';g.onclick=()=>{lb.querySelector('img').src=src;lb.classList.add('on')};grid.appendChild(g)});
+
+function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();const g=b.dataset.go;
+ if(g==='quarto'){tab('posts');document.getElementById('quarto').scrollIntoView({behavior:'smooth'})}
+ else{tab(g);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}});
+</script>
+</body>
+</html>
